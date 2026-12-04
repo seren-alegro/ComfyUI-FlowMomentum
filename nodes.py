@@ -226,7 +226,7 @@ def flow_sigma_grid(steps, shift, curve, curve_strength, denoise=1.0):
     region; 'smooth' densifies both ends. curve_strength blends the
     warp in (0 = linear).
     """
-    t = torch.linspace(1.0, 0.0, steps + 1)
+    t = torch.linspace(float(denoise), 0.0, steps + 1)
     if curve == "detail":
         warped = t ** 2.0
     elif curve == "smooth":
@@ -235,7 +235,6 @@ def flow_sigma_grid(steps, shift, curve, curve_strength, denoise=1.0):
         warped = t
     t = (1.0 - curve_strength) * t + curve_strength * warped
     sigmas = shift * t / (1.0 + (shift - 1.0) * t)
-    sigmas = sigmas * denoise
     sigmas[-1] = 0.0
     return sigmas
 
