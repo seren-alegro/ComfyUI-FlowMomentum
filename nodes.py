@@ -103,8 +103,6 @@ class FlowMomentumSampler:
         if _expand5d:
             latent_samples = latent_samples.unsqueeze(2)
         noise = comfy.sample.prepare_noise(latent_samples, seed)
-        if _expand5d:
-            noise = noise.unsqueeze(2)
         sigmas = flow_linear_shift_sigmas(steps, flow_shift, denoise)
         sampler = comfy.samplers.KSAMPLER(
             _make_sampler_function(momentum))
@@ -199,8 +197,6 @@ class FlowExtrapSampler:
         if _expand5d:
             latent_samples = latent_samples.unsqueeze(2)
         noise = comfy.sample.prepare_noise(latent_samples, seed)
-        if _expand5d:
-            noise = noise.unsqueeze(2)
         if sigmas is None:
             sigmas = flow_linear_shift_sigmas(steps, flow_shift, denoise)
             src_label = f"grid(shift {flow_shift})"
@@ -319,8 +315,6 @@ class FlowUnifiedSampler:
         if _expand5d:
             latent_samples = latent_samples.unsqueeze(2)
         noise = comfy.sample.prepare_noise(latent_samples, seed)
-        if _expand5d:
-            noise = noise.unsqueeze(2)
         if sigmas is None:
             sigmas = flow_linear_shift_sigmas(steps, flow_shift, denoise)
         if algorithm == "momentum":
